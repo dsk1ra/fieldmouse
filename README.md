@@ -1,73 +1,84 @@
-<p align="center"><img src="data/io.github.dsk1ra.Fieldmouse.svg" width="128" alt=""></p>
+<p align="center"><img src="data/io.github.dsk1ra.Fieldmouse.svg" width="112" alt=""></p>
 <h1 align="center">Fieldmouse</h1>
+<p align="center">Settings for the SteelSeries Rival 3 Wireless on Linux: GTK app, tray icon and command line</p>
 
-Settings for the **SteelSeries Rival 3 Wireless** on Linux: a window, a tray icon and a command line.
-Everything is saved in the mouse, so it keeps working on other computers.
-
-<p align="center"><img src="data/screenshots/sensitivity.png" width="760" alt="The Sensitivity page with DPI presets and the polling rate"></p>
 <p align="center">
-  <img src="data/screenshots/light.png" width="378" alt="The Light page with a color shift">
-  <img src="data/screenshots/buttons.png" width="378" alt="The Buttons page with the wheel pointed out">
+  <img src="data/screenshots/sensitivity.png" width="49%" alt="The Sensitivity page: DPI presets, polling rate and click response">
+  <img src="data/screenshots/light.png" width="49%" alt="The Light page in dark mode: a color shift and its colors">
 </p>
 
-It works with the 2.4 GHz receiver with the USB ID `1038:1830` (check with `lsusb`). Other mice, including the
-Rival 3 Wireless Gen 2, aren't supported.
+Fieldmouse sets the DPI, polling rate, buttons, wheel light and power saving without SteelSeries GG. The mouse
+stores the settings itself, so they also work on computers without Fieldmouse.
 
-## What it does
+**Supported:** the 2.4 GHz receiver with the USB ID `1038:1830` (`lsusb` lists it), tested with firmware 1.04.
+**Not supported:** the Rival 3 Wireless Gen 2, other mice, and changing settings over Bluetooth.
 
-- **Sensitivity:** one to five DPI presets from 100 to 18000. Polling at 125, 250, 500 or 1000 Hz, and the
-  rate that really arrives while you move the mouse. Press and release debounce.
-- **Buttons:** all six buttons and both wheel directions can be a mouse button, a keyboard shortcut, a media
-  key, the DPI switch, scrolling, or nothing. One of them always stays a left click.
-- **Wheel light:** steady, breathe, shift through up to 14 colors, react to clicks, or off. The drawing in the
-  window shows the same effect.
-- **Power:** High Efficiency Mode, smart illumination (the light goes off while the mouse moves), and sleep
-  after 1 to 20 minutes.
-- **Battery:** the level in percent, in the window, the tray and the command line. The tray warns at 15% and 5%.
-- **Profiles:** save, apply, export and import all settings at once.
-- **Receiver:** pair a mouse, restart the receiver, see the firmware versions, reset the mouse.
+## Features
+
+- **Sensitivity:** up to five DPI presets from 100 to 18000, polling at 125 to 1000 Hz, debounce. The app also
+  measures the polling rate that really arrives.
+- **Buttons:** six buttons and both wheel directions, each set to a click, shortcut, media key, scrolling, DPI
+  switch or nothing.
+- **Wheel light:** steady, breathe, shift through up to 14 colors, react to clicks, or off, with a live preview.
+- **Power:** High Efficiency Mode, light off while moving, and sleep after 1 to 20 minutes.
+- **Battery:** the level in percent, with a warning at 15% and 5% from the tray.
+- **Profiles:** save, apply, export and import all settings together.
+- **Receiver:** pairing, restart, firmware versions and factory reset.
 
 ## Install
 
-Download the archive from the [releases page](https://github.com/dsk1ra/fieldmouse/releases), unpack it and run:
+You need an x86_64 system with GTK 4.18 and libadwaita 1.7, as in Fedora 42, Ubuntu 25.04, Debian 13, Arch, or
+newer. Download the archive from the [latest release](https://github.com/dsk1ra/fieldmouse/releases/latest) and run:
 
 ```sh
+tar -xf fieldmouse-linux-x86_64.tar.gz
+cd fieldmouse-linux-x86_64
 ./install.sh
 ```
 
-It needs GTK 4.18 and libadwaita 1.7 or newer, as in Fedora 42, Ubuntu 25.04, Debian 13, Arch and anything newer. It
-installs to `~/.local` and asks for your password once, to let your account open the mouse's receiver
-([this udev rule](data/70-fieldmouse.rules)). `./install.sh uninstall` removes everything again except your
-profiles.
+This installs to `~/.local`. It asks for your password once, for a [udev rule](data/70-fieldmouse.rules) that lets
+your account open the receiver. `./install.sh uninstall` removes everything except your profiles.
 
-To build it yourself you also need Rust 1.92 or newer. The same script builds and installs:
+<details>
+<summary>Build from source</summary>
+
+This also needs Rust 1.92 or newer.
 
 ```sh
-sudo dnf install cargo gtk4-devel libadwaita-devel     # Fedora
-sudo pacman -S --needed rust gtk4 libadwaita           # Arch
-git clone https://github.com/dsk1ra/fieldmouse && cd fieldmouse && ./install.sh
+sudo dnf install cargo gtk4-devel libadwaita-devel   # Fedora
+sudo pacman -S --needed rust gtk4 libadwaita         # Arch
+git clone https://github.com/dsk1ra/fieldmouse
+cd fieldmouse
+./install.sh
 ```
 
-No mouse at hand? `fieldmouse-app --simulate` runs with a pretend one.
+For the command line alone, without GTK, run `cargo build --release --no-default-features`.
 
-## Command line
+</details>
+
+## Use
+
+Open **Fieldmouse** from your apps. Clicking a button on the drawn mouse leads to its setting. To try the app without
+the hardware, run `fieldmouse-app --simulate`.
+
+Switch the tray icon on under *Power*, or with `fieldmouse tray on`. On GNOME this needs the
+[AppIndicator extension](https://extensions.gnome.org/extension/615/appindicator-support/), which Ubuntu includes.
+
+The command line can do the same as the app. `fieldmouse --help` lists every command.
 
 ```sh
-fieldmouse                                 # everything the mouse reports
+fieldmouse                                        # show all settings
 fieldmouse dpi 400,800,1600 --active 2
-fieldmouse polling 1000
 fieldmouse light shift red "#00ff00" blue --seconds 6
-fieldmouse light reactive blue --flash white --fade 500
 fieldmouse button back key:ctrl+shift+t
 fieldmouse profile apply Work
-fieldmouse --help                          # the rest
 ```
 
-`fieldmouse status --json` is meant for scripts. It always prints an object with `connection`, which is
-`connected`, `asleep`, `no-receiver`, `no-access`, `bluetooth` or `error`. The command line doesn't need GTK:
-`cargo build --release --no-default-features` builds it alone.
+For scripts, `fieldmouse status --json` always prints an object. Its `connection` is `connected`, `asleep`,
+`no-receiver`, `no-access`, `bluetooth` or `error`.
 
-For [Waybar](https://github.com/Alexays/Waybar), if you would rather not use the tray icon:
+<details>
+<summary>Waybar module</summary>
 
 ```json
 "custom/mouse": {
@@ -79,43 +90,38 @@ For [Waybar](https://github.com/Alexays/Waybar), if you would rather not use the
 }
 ```
 
-## Good to know
+</details>
 
-- **The battery level.** The mouse works it out from the voltage, and only around the moment it connects. The
-  voltage sags while the radio is busy: one old battery read 33% after a rest and 4% after a few reconnects.
-  Fieldmouse therefore shows the highest reading of the last 24 hours, and the latest one next to it if they
-  differ (`battery_now` in the JSON).
-- **Buttons and light can't be read back.** The window shows what was last set on this computer. If another
-  program changed them, use *Apply again*.
-- **Reconnecting is normal.** The mouse drops its connection for up to a few seconds when the polling rate or
-  a power setting changes.
-- **Over Bluetooth there are no settings**, only movement and clicks. Use the receiver to change something.
+## How the mouse behaves
 
-## Left out on purpose
+- **The battery reading drops under load.** One old battery read 33% at rest and 4% after a few reconnects.
+  Fieldmouse shows the highest reading of the last 24 hours, and the latest one beside it if they differ.
+- **Buttons and light can't be read back.** Fieldmouse shows what was last set on this computer. If another program
+  changed them, choose *Apply again*.
+- **Some changes reconnect the mouse.** It stops for up to a few seconds after a new polling rate or power setting.
 
-| | Why |
+## When to use something else
+
+| You need | Use |
 |---|---|
-| Firmware updates | A failed update can break the mouse. SteelSeries GG does it safely. |
-| Macros, acceleration, smoothing | The mouse can't do them, only a program between it and the desktop, which costs latency. Your desktop has pointer acceleration, and tools like [keyd](https://github.com/rvaiya/keyd) do macros. |
-| Other mice | I can only test this one. [rivalcfg](https://github.com/flozz/rivalcfg) supports dozens of SteelSeries mice. |
-| Windows and macOS | [ssmouse](https://github.com/ViktorPetrov0605/ssmouse) runs there too. |
+| Firmware updates | SteelSeries GG, or [ssmouse](https://github.com/ViktorPetrov0605/ssmouse) |
+| Windows or macOS | SteelSeries GG, or ssmouse |
+| Acceleration and smoothing | your desktop's settings, or [Mousework](https://github.com/mlkonrad/mousework) |
+| Macros | [keyd](https://github.com/rvaiya/keyd) |
+| Another SteelSeries mouse | [rivalcfg](https://github.com/flozz/rivalcfg) |
 
-## How it is built
+## Development
 
-A Rust library with two programs on top. `fieldmouse` is the command line and the tray; it doesn't load GTK and
-the tray sleeps in about 3 MB of memory until the mouse reports something. `fieldmouse-app` is the window, in
-GTK 4 and libadwaita. [PROTOCOL.md](PROTOCOL.md) describes what is sent to the mouse.
+`src/` holds a Rust library and two programs: `fieldmouse` (command line and tray, without GTK) and `fieldmouse-app`
+(GTK 4 and libadwaita). `cargo test` needs no hardware. [PROTOCOL.md](PROTOCOL.md) documents what is sent to the
+mouse.
 
-`cargo test` runs everything against a pretend mouse that answers packets like the real one. All features were
-also tested on a real mouse with firmware 1.04.
+Most of the code was written with Claude Code, an AI assistant, and every feature was tested on a real mouse.
 
-Most of the code was written with Claude Code, an AI assistant, and checked on the real mouse.
+## Credits
 
-## Thanks
-
-The protocol was worked out by several people before and during this project:
-[Mousework](https://github.com/mlkonrad/mousework) and [ssmouse](https://github.com/ViktorPetrov0605/ssmouse),
-which are also good alternatives for the same mouse, [rivalcfg](https://github.com/flozz/rivalcfg) and the
-captures in its [issue 146](https://github.com/flozz/rivalcfg/issues/146), and [OpenRGB](https://openrgb.org).
+The protocol builds on the work of [Mousework](https://github.com/mlkonrad/mousework),
+[ssmouse](https://github.com/ViktorPetrov0605/ssmouse), [rivalcfg](https://github.com/flozz/rivalcfg), the captures in
+its [issue 146](https://github.com/flozz/rivalcfg/issues/146), and [OpenRGB](https://openrgb.org).
 
 [MIT license](LICENSE). Not affiliated with SteelSeries. SteelSeries and Rival are trademarks of SteelSeries ApS.

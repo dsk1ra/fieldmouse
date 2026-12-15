@@ -57,6 +57,11 @@
   </branding>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.0.1" date="2026-12-15">
+      <description>
+        <p>The mouse in the window now has the shape of the real one, with the light around the wheel.</p>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-12-15">
       <description>
         <p>First release.</p>
