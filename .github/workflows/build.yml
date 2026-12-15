@@ -16,7 +16,7 @@ jobs:
     steps:
       - run: >
           dnf -y install git gcc cargo clippy rustfmt gtk4-devel libadwaita-devel desktop-file-utils appstream
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: cargo fmt --check
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked
@@ -32,7 +32,7 @@ jobs:
           rm -r $name/data/screenshots
           tar -czf $name.tar.gz $name
           sha256sum $name.tar.gz > $name.tar.gz.sha256
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: fieldmouse-linux-x86_64
           path: fieldmouse-linux-x86_64.tar.gz*
@@ -44,7 +44,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: fieldmouse-linux-x86_64
       - run: gh release create "$TAG" --repo "$REPO" --title "Fieldmouse ${TAG#v}" --generate-notes fieldmouse-linux-x86_64.tar.gz*
