@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.dsk1ra.Fieldmouse</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Fieldmouse</name>
+  <summary>Settings for the SteelSeries Rival 3 Wireless</summary>
+  <developer id="io.github.dsk1ra">
+    <name>dsk1ra</name>
+  </developer>
+  <description>
+    <p>
+      Change everything that the SteelSeries Rival 3 Wireless can do: sensitivity, polling rate, buttons, wheel
+      light, click response and power. Changes are saved in the mouse, so they also work on other computers.
+    </p>
+    <ul>
+      <li>Up to five DPI presets, and the real polling rate as you move the mouse</li>
+      <li>Mouse, keyboard and media actions for every button and the wheel</li>
+      <li>Steady, breathing, shifting and reactive wheel light</li>
+      <li>The battery level in percent, in the window and in the tray</li>
+      <li>Profiles, and a command line for scripts and status bars</li>
+    </ul>
+    <p>Not affiliated with SteelSeries.</p>
+  </description>
+  <launchable type="desktop-id">io.github.dsk1ra.Fieldmouse.desktop</launchable>
+  <provides>
+    <binary>fieldmouse</binary>
+    <binary>fieldmouse-app</binary>
+    <modalias>usb:v1038p1830d*</modalias>
+  </provides>
+  <url type="homepage">https://github.com/dsk1ra/fieldmouse</url>
+  <url type="bugtracker">https://github.com/dsk1ra/fieldmouse/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/dsk1ra/fieldmouse/main/data/screenshots/sensitivity.png</image>
+      <caption>DPI presets and polling rate</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/dsk1ra/fieldmouse/main/data/screenshots/light.png</image>
+      <caption>Wheel light</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/dsk1ra/fieldmouse/main/data/screenshots/buttons.png</image>
+      <caption>Buttons</caption>
+    </screenshot>
+  </screenshots>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <branding>
+    <color type="primary" scheme_preference="light">#f0dcc4</color>
+    <color type="primary" scheme_preference="dark">#5c3d22</color>
+  </branding>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-15">
+      <description>
+        <p>First release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

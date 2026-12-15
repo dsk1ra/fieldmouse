@@ -1,0 +1,54 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: fedora:44
+    steps:
+      - run: >
+          dnf -y install git gcc cargo clippy rustfmt gtk4-devel libadwaita-devel desktop-file-utils appstream
+      - uses: actions/checkout@v4
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: desktop-file-validate data/*.desktop
+      - run: appstreamcli validate --no-net data/*.metainfo.xml
+      - run: cargo build --locked --release
+      - name: Pack
+        run: |
+          name=fieldmouse-linux-x86_64
+          mkdir -p $name/bin
+          cp target/release/fieldmouse target/release/fieldmouse-app $name/bin
+          cp -r data install.sh README.md LICENSE $name
+          rm -r $name/data/screenshots
+          tar -czf $name.tar.gz $name
+          sha256sum $name.tar.gz > $name.tar.gz.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fieldmouse-linux-x86_64
+          path: fieldmouse-linux-x86_64.tar.gz*
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: fieldmouse-linux-x86_64
+      - run: gh release create "$TAG" --repo "$REPO" --title "Fieldmouse ${TAG#v}" --generate-notes fieldmouse-linux-x86_64.tar.gz*
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}

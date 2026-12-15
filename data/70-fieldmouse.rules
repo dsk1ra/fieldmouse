@@ -1,0 +1,2 @@
+# SteelSeries Rival 3 Wireless, 2.4 GHz receiver: lets the person at the computer change its settings.
+SUBSYSTEM=="hidraw", KERNEL=="hidraw*", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1830", TAG+="uaccess"

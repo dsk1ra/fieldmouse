@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Fieldmouse
+GenericName=Mouse settings
+Comment=Settings for the SteelSeries Rival 3 Wireless
+Exec=fieldmouse-app
+Icon=io.github.dsk1ra.Fieldmouse
+Categories=Settings;HardwareSettings;GTK;
+Keywords=mouse;steelseries;rival;dpi;polling;battery;light;rgb;
+StartupNotify=true
